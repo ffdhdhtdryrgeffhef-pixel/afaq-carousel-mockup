@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C395A">
+<title>موكاب بوست آفاق: انستجرام وفيسبوك</title>
+<style>
+  @font-face{font-family:"Noto Sans Arabic";src:url("fonts/NotoSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+  @font-face{font-family:"Noto Sans Arabic";src:url("fonts/NotoSansArabic-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+  @font-face{font-family:"Noto Kufi Arabic";src:url("fonts/NotoKufiArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+  @font-face{font-family:"Noto Kufi Arabic";src:url("fonts/NotoKufiArabic-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+  :root{
+    --navy:#0C395A;
+    --navy-deep:#092B45;
+    --gold:#A0885C;
+    --cream:#F6F3EC;
+    --paper:#EFEBE3;
+    --ink:#1B1B1B;
+    --ink-soft:#65676B;
+    --line:#DBDBDB;
+    --font-ui:"Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    --font-head:"Noto Kufi Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+    --latin:ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+
+  /* ---------- page chrome ---------- */
+  .top{
+    background:var(--navy);
+    color:var(--cream);
+    padding:14px 16px 16px;
+  }
+  .top__inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .top__logo{width:40px;height:40px;border-radius:50%;flex:0 0 auto;background:var(--cream)}
+  .top__title{font-family:var(--font-head);font-weight:700;font-size:17px;margin:0;line-height:1.4}
+  .top__sub{font-size:12.5px;margin:2px 0 0;color:rgba(246,243,236,.72)}
+
+  main{max-width:1080px;margin:0 auto;padding:18px 12px 40px}
+
+  .block{margin:0 0 26px}
+  .block__head{display:flex;align-items:center;gap:8px;margin:0 4px 10px;flex-wrap:wrap}
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;letter-spacing:.2px;
+    color:var(--navy);background:var(--cream);
+    border:1px solid rgba(160,136,92,.55);
+    border-radius:999px;padding:4px 11px;
+  }
+  .tag i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:block}
+  .block__note{font-size:12px;color:#7A776F}
+
+  /* ---------- instagram ---------- */
+  .ig{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    max-width:470px;
+    margin:0 auto;
+    box-shadow:0 2px 10px rgba(12,57,90,.06);
+  }
+  .ig__head{display:flex;align-items:center;gap:10px;padding:9px 12px}
+  .ig__avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--cream)}
+  .ig__avatar img{width:100%;height:100%;object-fit:cover}
+  .ig__who{min-width:0;flex:1}
+  .ig__user{font-family:var(--latin);font-weight:700;font-size:14px;line-height:1.3;color:#262626}
+  .ig__meta{font-size:11.5px;color:#8E8E8E;line-height:1.3;margin-top:1px}
+  .ig__more{background:none;border:0;padding:6px;color:#262626;line-height:0;cursor:pointer}
+
+  .ig__media{position:relative;background:var(--cream);overflow:hidden}
+  .ig__track{
+    display:flex;
+    direction:ltr;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    touch-action:pan-x pan-y;
+  }
+  .ig__track::-webkit-scrollbar{display:none}
+  .ig__track.is-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+  .ig__slide{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .ig__slide img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+    -webkit-user-drag:none;user-select:none;pointer-events:none}
+  .ig__track{cursor:grab}
+
+  .ig__dots{
+    display:flex;justify-content:center;align-items:center;gap:6px;
+    padding:10px 0 2px;direction:ltr;
+  }
+  .ig__dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#C7C7C7;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .ig__dot.is-active{background:var(--navy);transform:scale(1.15)}
+
+  .ig__actions{display:flex;align-items:center;gap:14px;padding:10px 12px 0;direction:ltr}
+  .ig__actions .spacer{flex:1}
+  .ig__icon{background:none;border:0;padding:0;line-height:0;cursor:pointer;color:#262626}
+  .ig__icon svg{width:24px;height:24px}
+  .ig__likes{padding:8px 12px 0;font-size:14px;font-weight:700;color:#262626}
+  .ig__caption{padding:4px 12px 0;font-size:14px;line-height:1.75;color:#262626;word-wrap:break-word}
+  .ig__caption b{font-family:var(--latin);font-weight:700;margin-inline-end:6px}
+  .ig__caption .u{font-family:var(--latin)}
+  .ig__caption bdi{white-space:nowrap}
+  .ig__hash{color:#00376B;font-family:var(--latin)}
+  .ig__line{display:block;unicode-bidi:isolate}
+  .ig__comments{padding:4px 12px 0;font-size:14px;color:#8E8E8E}
+  .ig__time{padding:6px 12px 14px;font-size:10.5px;color:#8E8E8E;letter-spacing:.3px}
+
+  /* ---------- facebook ---------- */
+  .fb{
+    background:#fff;
+    border-radius:10px;
+    max-width:500px;
+    margin:0 auto;
+    box-shadow:0 1px 2px rgba(0,0,0,.14), 0 2px 8px rgba(12,57,90,.06);
+    overflow:hidden;
+  }
+  .fb__head{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
+  .fb__avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:var(--cream)}
+  .fb__avatar img{width:100%;height:100%;object-fit:cover}
+  .fb__who{flex:1;min-width:0}
+  .fb__name{font-size:15px;font-weight:700;color:#050505;line-height:1.35}
+  .fb__meta{font-size:12px;color:var(--ink-soft);line-height:1.35;margin-top:1px;display:flex;align-items:center;gap:5px}
+  .fb__globe{width:12px;height:12px;fill:var(--ink-soft)}
+  .fb__text{padding:10px 14px 0;font-size:14.5px;line-height:1.8;color:#050505}
+  .fb__text.is-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .fb__text p{margin:0 0 11px}
+  .fb__text p:last-child{margin-bottom:0}
+  .fb__text .fb__step{padding-inline-start:2px}
+  .fb__text b{font-weight:700}
+  .fb__text bdi{white-space:nowrap}
+  .fb__text .b{display:block;margin:2px 0 0;padding-inline-start:2px}
+  .fb__more{display:inline-block;margin:2px 14px 0;padding:0;background:none;border:0;
+    font-family:inherit;font-size:13.5px;font-weight:700;color:#65676B;cursor:pointer}
+  .fb__media{margin-top:10px;background:var(--cream)}
+  .fb__media img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+  .fb__reactions{display:flex;align-items:center;justify-content:space-between;
+    padding:9px 14px 0;font-size:13px;color:var(--ink-soft)}
+  .fb__emoji{display:inline-flex;align-items:center;gap:4px}
+  .fb__emoji span{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;background:#EDF0F4;border:1px solid #fff;margin-inline-start:-4px}
+  .fb__emoji span:first-child{margin-inline-start:0;background:#E7F0FD}
+  .fb__actions{display:flex;margin:9px 8px 8px;padding-top:6px;border-top:1px solid #E4E6EB}
+  .fb__act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    background:none;border:0;padding:8px 0;border-radius:6px;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:600;color:#65676B}
+  .fb__act:hover{background:#F0F2F5}
+  .fb__act svg{width:18px;height:18px;fill:none;stroke:#65676B;stroke-width:1.8}
+
+  .hint{margin:10px 4px 0;font-size:12px;color:#7A776F;text-align:center}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:820px){
+    .top{padding:20px 24px}
+    .top__title{font-size:19px}
+    main{padding:26px 24px 56px}
+    .mocks{display:flex;gap:30px;align-items:flex-start;justify-content:center}
+    .block{flex:0 1 470px;margin:0}
+    .block--fb{flex-basis:500px}
+    .ig,.fb{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ig__track{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__inner">
+    <div class="top__logo"><img src="img/avatar.png" alt="شعار آفاق" width="40" height="40" style="border-radius:50%"></div>
+    <div>
+      <h1 class="top__title">موكاب بوست آفاق</h1>
+      <p class="top__sub">نفس محتوى الكاروسيل: بوست انستجرام بكاروسيل، وبوست فيسبوك بصورة وكابشن</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="mocks">
+
+    <!-- ================= INSTAGRAM ================= -->
+    <section class="block block--ig" aria-label="موكاب انستجرام">
+      <div class="block__head">
+        <span class="tag"><i></i>إنستجرام</span>
+        <span class="block__note">كاروسيل 4:5 · 8 شرائح</span>
+      </div>
+
+      <article class="ig">
+        <header class="ig__head">
+          <div class="ig__avatar"><img src="img/avatar.png" alt="صورة حساب afaqaci" width="34" height="34"></div>
+          <div class="ig__who">
+            <div class="ig__user">afaqaci</div>
+            <div class="ig__meta">AFAQ for Certification &amp; Inspection</div>
+          </div>
+          <button class="ig__more" type="button" aria-label="خيارات">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+          </button>
+        </header>
+
+        <div class="ig__media">
+          <div class="ig__track" id="igTrack" tabindex="0" role="group" aria-label="كاروسيل بوست آفاق، 8 شرائح">
+            <div class="ig__slide"><img src="img/01.png" alt="شريحة 1: هل منشأتك جاهزة لتدقيق الأيزو؟" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/02.png" alt="شريحة 2: لماذا يتأخر اعتماد منشأتك؟" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/03.png" alt="شريحة 3: 5,786 شهادة ISO 9001 سارية في مصر" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/04.png" alt="شريحة 4: طريقك المختصر للشهادة في 3 خطوات" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/05.png" alt="شريحة 5: عدد الشهادات السارية عالميًا حسب المعيار" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/06.png" alt="شريحة 6: ماذا تكسب مع شهادة الأيزو؟" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/07.png" alt="شريحة 7: التدقيق ليس امتحانًا بل فرصة للتحسين" width="1080" height="1350"></div>
+            <div class="ig__slide"><img src="img/08.png" alt="شريحة 8: جاهز تبدأ الـ3 خطوات؟" width="1080" height="1350"></div>
+          </div>
+        </div>
+        <div class="ig__dots" id="igDots" aria-hidden="true">
+          <span class="ig__dot is-active"></span><span class="ig__dot"></span><span class="ig__dot"></span><span class="ig__dot"></span>
+          <span class="ig__dot"></span><span class="ig__dot"></span><span class="ig__dot"></span><span class="ig__dot"></span>
+        </div>
+
+        <div class="ig__actions">
+          <button class="ig__icon" type="button" aria-label="إعجاب">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.4l-1.3-1.2C6.2 15.1 3.5 12.6 3.5 9.5 3.5 7 5.5 5 8 5c1.5 0 2.9.7 4 1.9C13.1 5.7 14.5 5 16 5c2.5 0 4.5 2 4.5 4.5 0 3.1-2.7 5.6-7.2 9.7L12 20.4z"/></svg>
+          </button>
+          <button class="ig__icon" type="button" aria-label="تعليق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1121 11.5z"/></svg>
+          </button>
+          <button class="ig__icon" type="button" aria-label="مشاركة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.5 3L2.8 10.2c-.8.3-.8 1.4 0 1.7l6.1 2.2 2.2 6.1c.3.8 1.4.8 1.7 0L21.5 3z"/><path d="M21.5 3L8.9 14.1"/></svg>
+          </button>
+          <span class="spacer"></span>
+          <button class="ig__icon" type="button" aria-label="حفظ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.5h12a1 1 0 011 1V21l-7-4.4L5 21V4.5a1 1 0 011-1z"/></svg>
+          </button>
+        </div>
+
+        <div class="ig__likes">1,247 إعجابًا</div>
+
+        <div class="ig__caption">
+          <b>afaqaci</b>هل منشأتك جاهزة لتدقيق الأيزو؟ ثلاث خطوات تختصر طريق الاعتماد. اسحب لتعرفها.<br><br>
+          شهادة الأيزو <bdi class="u" dir="ltr">ISO 9001</bdi> تبدأ بتقييم الفجوات، ونرافقك من التقييم حتى الشهادة في مصر والسعودية.<br><br>
+          <span class="ig__line">مصر: <bdi class="u" dir="ltr">+20 106 666 7773</bdi></span>
+          <span class="ig__line">السعودية: <bdi class="u" dir="ltr">+966 53 907 6474</bdi></span>
+          <span class="ig__line"><bdi class="u" dir="ltr">afaqc.com</bdi></span>
+          <span class="ig__line ig__hash">#شهادة_الأيزو #ISO9001 #تقييم_الفجوات #آفاق</span>
+        </div>
+
+        <div class="ig__comments">عرض كل التعليقات الـ7</div>
+        <div class="ig__time">قبل ساعتين</div>
+      </article>
+
+      <p class="hint">اسحب الصور باللمس أو بالماوس، والنقط تحت الصورة تتغير مع السحب.</p>
+    </section>
+
+    <!-- ================= FACEBOOK ================= -->
+    <section class="block block--fb" aria-label="موكاب فيسبوك">
+      <div class="block__head">
+        <span class="tag"><i></i>فيسبوك</span>
+        <span class="block__note">صورة الغلاف + كابشن يكمّل المعلومات</span>
+      </div>
+
+      <article class="fb">
+        <header class="fb__head">
+          <div class="fb__avatar"><img src="img/avatar.png" alt="صورة صفحة آفاق" width="40" height="40"></div>
+          <div class="fb__who">
+            <div class="fb__name">AFAQ | آفاق للشهادات والتفتيش</div>
+            <div class="fb__meta">
+              <span>قبل ساعتين</span><span>·</span>
+              <svg class="fb__globe" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 9h-2.6a15.7 15.7 0 00-1-5.2A8 8 0 0118.9 11zM12 4.2c.8 1.1 1.5 3.3 1.6 6.8H10.4c.1-3.5.8-5.7 1.6-6.8zM8.7 5.8c-.5 1.4-.9 3.2-1 5.2H5.1a8 8 0 013.6-5.2zM5.1 13h2.6c.1 2 .5 3.8 1 5.2A8 8 0 015.1 13zM12 19.8c-.8-1.1-1.5-3.3-1.6-6.8h3.2c-.1 3.5-.8 5.7-1.6 6.8zm3.3-1.6c.5-1.4.9-3.2 1-5.2h2.6a8 8 0 01-3.6 5.2z"/></svg>
+            </div>
+          </div>
+          <button class="ig__more" type="button" aria-label="خيارات">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+          </button>
+        </header>
+
+        <div class="fb__text is-clamped" id="fbText"><p>هل منشأتك جاهزة لتدقيق الأيزو، أم أن التأخير سببه ثلاثة أشياء يمكن حلها قبل أن يبدأ التدقيق؟</p><p>معظم المنشآت اللي بيتأخر اعتمادها مش بتعاني من ضعف في الشغل، لكن من ثلاثة أسباب متكررة: مستندات ناقصة أو غير محدّثة، وإجراءات بتتطبق فعليًا لكن مش موثّقة، وفريق مش عارف المعيار بيطلب إيه بالظبط. التلاتة قابلين للحل، بس مش بعد ما التدقيق يبدأ.</p><p>في مصر وحدها، عدد شهادات <bdi dir="ltr">ISO 9001</bdi> السارية وصل <bdi dir="ltr">5,786</bdi> شهادة حتى نهاية 2025، بحسب <bdi dir="ltr">ISO Survey 2025</bdi>. وعلى مستوى العالم: <bdi dir="ltr">1,611,729</bdi> لـ <bdi dir="ltr">ISO 9001</bdi>، و<bdi dir="ltr">739,390</bdi> لـ <bdi dir="ltr">ISO 14001</bdi>، و<bdi dir="ltr">599,532</bdi> لـ <bdi dir="ltr">ISO 45001</bdi>، و<bdi dir="ltr">125,622</bdi> لـ <bdi dir="ltr">ISO/IEC 27001</bdi>. الأرقام مش للتفاخر، هي بس بتقول إن الأيزو بقى لغة تعامل تجاري، مش شهادة تتعلّق على الحيطة.</p><p>طريق الاعتماد بيمر بتلات خطوات واضحة:</p><p class="fb__step">1. تقييم الفجوات: بنقارن وضعك الحالي بمتطلبات المعيار، فتخرج بقائمة اللي ناقصك قبل ما تدفع أو تبدأ.</p><p class="fb__step">2. التوثيق والتطبيق: سياسات وإجراءات مكتوبة وواضحة، وتدريب للفريق على تطبيقها.</p><p class="fb__step">3. التدقيق والشهادة: بنجهزك لتدقيق جهة الاعتماد ونتابع معاك لحد إصدار الشهادة.</p><p>والتدقيق مش امتحان، هو فرصة للتحسين. التدقيق الداخلي بيكشف نقاط الضعف قبل زيارة جهة منح الشهادة، وبيوفّر عليك إعادة الشغل.</p><p>وبعد الشهادة بتكسب: ثقة أكبر من العملاء والجهات الحكومية، وفرص أوسع في المناقصات والتصدير، وإجراءات أوضح وهدر أقل في التشغيل، وبيئة عمل أكثر أمانًا مع <bdi dir="ltr">ISO 45001</bdi>، وحماية لمعلوماتك مع ISO 27001.</p><p>وللـSEO، أسئلة الناس بتدوّر عليها فعلاً:</p><p>مدة الحصول على شهادة الأيزو قد إيه؟ بتختلف بحسب حجم المنشأة ومدى جاهزيتها، وبتتحدد بعد تقييم الفجوات مش قبله.</p><p>تكلفة شهادة <bdi dir="ltr">ISO 9001</bdi> كام؟ بتعتمد على نطاق النشاط وعدد المواقع والعاملين، ومش رقم ثابت.</p><p>هل شهادة الأيزو بتنتهي؟ الشهادة سارية 3 سنوات، وفيها مراجعات دورية، وإهمالها ممكن يوقفها بدل ما تتجدد.</p><p>هل الأيزو للمصانع بس؟ لأ، بتنطبق على الشركات الخدمية والمقاولات والمعامل والمنشآت التعليمية وغيرها.</p><p>آفاق للشهادات والتفتيش بتشتغل مع المنشآت في مصر والسعودية، وشهاداتها بعلامات <bdi dir="ltr">EGAC</bdi> و<bdi dir="ltr">IAF</bdi> وISO.</p><p>للتواصل: مصر <bdi dir="ltr">+20 106 666 7773</bdi> | السعودية <bdi dir="ltr">+966 53 907 6474</bdi> | <bdi dir="ltr">afaqc.com</bdi></p><p>لو عايز تعرف منشأتك واقفة فين دلوقتي، ابعت كلمة «تقييم» في رسالة، ونحدد معاك موعد تقييم الفجوات.</p><p>#شهادة_الأيزو #ISO9001 #الأيزو_في_مصر #الأيزو_في_السعودية #تقييم_الفجوات #شهادات_الجودة #آفاق #<bdi dir="ltr">EGAC</bdi></p></div>
+
+        <button class="fb__more" id="fbMore" type="button" aria-expanded="false">شاهد المزيد</button>
+
+        <div class="fb__media"><img src="img/fb-cover.jpg" alt="غلاف بوست آفاق: هل منشأتك جاهزة لتدقيق الأيزو؟" width="1080" height="1350"></div>
+
+        <div class="fb__reactions">
+          <div class="fb__emoji"><span>👍</span><span>❤️</span><span>124</span></div>
+          <div>7 تعليقات · 3 مشاركات</div>
+        </div>
+
+        <div class="fb__actions">
+          <button class="fb__act" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V9.5l4.2-6.2c.3-.5.9-.8 1.5-.6.9.3 1.5 1.1 1.5 2v4.6h4.3c1.2 0 2 1.1 1.8 2.2l-1.2 7.2c-.2 1-1 1.7-2 1.7H7z"/></svg>
+            أعجبني
+          </button>
+          <button class="fb__act" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1121 11.5z"/></svg>
+            تعليق
+          </button>
+          <button class="fb__act" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3L2.8 10.2c-.8.3-.8 1.4 0 1.7l6.1 2.2 2.2 6.1c.3.8 1.4.8 1.7 0L21.5 3z"/><path d="M21.5 3L8.9 14.1"/></svg>
+            مشاركة
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  var track = document.getElementById('igTrack');
+  var count = document.getElementById('igCount'); // optional
+  var dots  = Array.prototype.slice.call(document.querySelectorAll('.ig__dot'));
+  var slides = Array.prototype.slice.call(track.children);
+  var total = slides.length;
+
+  function index(){
+    var w = track.clientWidth || 1;
+    var i = Math.round(track.scrollLeft / w);
+    return Math.max(0, Math.min(total - 1, i));
+  }
+  function paint(i){
+    if (count) count.textContent = (i + 1) + '/' + total;
+    dots.forEach(function(d, k){ d.classList.toggle('is-active', k === i); });
+  }
+  function sync(){ paint(index()); }
+
+  track.addEventListener('scroll', function(){ window.requestAnimationFrame(sync); }, {passive:true});
+  window.addEventListener('resize', sync);
+
+  // snap to a slide
+  function goTo(i){
+    i = Math.max(0, Math.min(total - 1, i));
+    track.scrollTo({left: i * track.clientWidth, behavior: 'smooth'});
+  }
+
+  // mouse drag (touch keeps the browser's native swipe)
+  var down = false, startX = 0, startScroll = 0, moved = false;
+
+  track.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'touch') return;
+    down = true; moved = false;
+    startX = e.clientX; startScroll = track.scrollLeft;
+    track.classList.add('is-dragging');
+    try { track.setPointerCapture(e.pointerId); } catch(_) {}
+  });
+
+  track.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    track.scrollLeft = startScroll - dx;
+    e.preventDefault();
+  });
+
+  function endDrag(e){
+    if (!down) return;
+    down = false;
+    track.classList.remove('is-dragging');
+    var dx = (e && typeof e.clientX === 'number') ? (e.clientX - startX) : 0;
+    var base = Math.round(startScroll / (track.clientWidth || 1));
+    var target = base;
+    if (Math.abs(dx) > Math.max(30, track.clientWidth * 0.12)) target = base + (dx < 0 ? 1 : -1);
+    else target = index();
+    goTo(target);
+    setTimeout(sync, 60);
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('pointerleave', function(e){ if (down) endDrag(e); });
+
+  // keep click-through from firing after a drag
+  track.addEventListener('click', function(e){ if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  // keyboard
+  track.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') { goTo(index() + 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { goTo(index() - 1); e.preventDefault(); }
+  });
+
+  // facebook "see more"
+  var fbText = document.getElementById('fbText');
+  var fbMore = document.getElementById('fbMore');
+  fbMore.addEventListener('click', function(){
+    var clamped = fbText.classList.toggle('is-clamped');
+    fbMore.textContent = clamped ? 'شاهد المزيد' : 'عرض أقل';
+    fbMore.setAttribute('aria-expanded', String(!clamped));
+  });
+
+  paint(0);
+})();
+</script>
+</body>
+</html>
