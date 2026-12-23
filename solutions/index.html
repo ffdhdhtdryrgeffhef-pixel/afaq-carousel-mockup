@@ -64,7 +64,8 @@ section{margin:0 0 34px;scroll-margin-top:60px}
 .slide__photo::after{content:"";position:absolute;inset:0;
   background-image:linear-gradient(rgba(246,243,236,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,243,236,.05) 1px,transparent 1px);
   background-size:44px 44px;opacity:.5}
-.slide__photo::before{content:"";position:absolute;top:8%;inset-inline-start:50%;transform:translateX(50%);width:56px;height:56px;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23C8B48B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='38' height='30' rx='3'/%3E%3Ccircle cx='16' cy='19' r='3.4'/%3E%3Cpath d='M8 34l10-9 7 6 6-5 9 8'/%3E%3C/svg%3E") center/contain no-repeat}
+.slide__photo::before{content:"مساحة الصورة";position:absolute;top:7%;left:50%;margin-left:-70px;width:140px;padding-top:62px;text-align:center;font-size:10px;letter-spacing:.2px;color:rgba(246,243,236,.5);opacity:0;transition:opacity .2s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23C8B48B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='38' height='30' rx='3'/%3E%3Ccircle cx='16' cy='19' r='3.4'/%3E%3Cpath d='M8 34l10-9 7 6 6-5 9 8'/%3E%3C/svg%3E") center/contain no-repeat}
+body.notes .slide__photo::before{opacity:1}
 .slide__scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(6,26,42,.94) 0%,rgba(6,26,42,.72) 42%,rgba(6,26,42,.18) 72%,rgba(6,26,42,.05) 100%)}
 .slide__body{position:relative;padding:clamp(14px,5.5cqw,26px) clamp(14px,6.5cqw,30px) clamp(44px,11cqw,58px)}
 .kick{display:inline-flex;align-items:center;gap:7px;font-size:clamp(9px,2.5cqw,12px);font-weight:700;letter-spacing:.3px;color:var(--gold-soft);margin:0 0 10px}
@@ -84,7 +85,7 @@ section{margin:0 0 34px;scroll-margin-top:60px}
 .slide--flat .slide__photo{background:var(--navy-deep)}
 
 /* template annotation overlays */
-.anno{position:absolute;z-index:5;display:none;align-items:center;gap:5px;font-size:9.5px;font-weight:700;line-height:1.2;
+.anno{display:none !important;align-items:center;gap:5px;font-size:9.5px;font-weight:700;line-height:1.2;
   color:#2A1F0C;background:rgba(246,243,236,.94);border:1px solid var(--gold);border-radius:6px;padding:3px 7px;white-space:nowrap;
   box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .anno::before{content:"";position:absolute;width:1px;height:12px;background:var(--gold);bottom:-12px;inset-inline-start:10px}
@@ -92,7 +93,7 @@ section{margin:0 0 34px;scroll-margin-top:60px}
 .anno--hook{bottom:47%;inset-inline-start:7%}
 .anno--sub{bottom:30%;inset-inline-start:7%}
 .anno--foot{bottom:5%;inset-inline-end:6%}
-body.notes .anno{display:inline-flex}
+body.notes .anno{display:none}
 .zone{position:absolute;inset:5.5%;z-index:4;display:none;border:1px dashed rgba(200,180,139,.85);border-radius:4px;pointer-events:none}
 .zone::after{content:"منطقة الأمان · Safe zone";position:absolute;top:-9px;inset-inline-start:8px;background:rgba(246,243,236,.92);color:#3A2C12;
   font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px}
@@ -243,6 +244,7 @@ footer{border-top:1px solid #DDD7CB;padding:16px;text-align:center;font-size:11.
 <span class="ig__hash">#مكافحة_البعوض #المجمعات_السكنية</span></div>
         <div class="ig__time">منذ ساعتين</div>
       </div>
+      <p class="hint"><b>قراءة التمبلت:</b> ① الهوك = النص فوق التصميم · ② سطر التوضيح · ③ مساحة الصورة · ④ اللوجو والبادج أسفل الصفحة</p>
       <p class="hint">اسحب أو اضغط على البادج لرؤية نسخة فيسبوك في القسم 3.</p>
     </div>
 
@@ -368,6 +370,7 @@ footer{border-top:1px solid #DDD7CB;padding:16px;text-align:center;font-size:11.
 <span class="ig__hash">#مكافحة_البعوض #أماكن_تكاثر_البعوض #الوقاية_من_الحشرات #المجمعات_السكنية</span></div>
     <div class="ig__time">منذ ساعتين</div>
   </div>
+  <p class="hint"><b>قراءة التمبلت:</b> ① الهوك = النص فوق التصميم · ② سطر التوضيح · ③ مساحة الصورة · ④ اللوجو والبادج أسفل الصفحة</p>
   <p class="hint" id="carHint">الصفحة 1 من 7 — اسحب لليسار، أو استخدم الأسهم ← →</p>
 </section>
 
