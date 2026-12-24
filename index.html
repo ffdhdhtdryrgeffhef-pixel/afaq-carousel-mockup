@@ -115,10 +115,8 @@
 <div class="slide"><img src="img/07.png" alt="شريحة 7"></div>
 <div class="slide"><img src="img/08.png" alt="شريحة 8"></div>
         </div>
-        <div class="counter" id="counter">1/8</div>
       </div>
       <div class="dots" id="dots"></div>
-      <div class="hint">اسحب لليسار لتشوف باقي الشرائح</div>
 
       <div class="post">
         <div class="post-head">
@@ -175,7 +173,6 @@ AFAQ جهة منح شهادات. دورنا بيبدأ من لحظة تقديم 
   (function () {
     var c = document.getElementById('carousel');
     var dots = document.getElementById('dots');
-    var counter = document.getElementById('counter');
     var n = c.children.length;
     for (var i = 0; i < n; i++) {
       var d = document.createElement('span');
@@ -185,7 +182,6 @@ AFAQ جهة منح شهادات. دورنا بيبدأ من لحظة تقديم 
     function upd() {
       var i = Math.round(c.scrollLeft / c.clientWidth);
       if (i < 0) i = 0; if (i > n - 1) i = n - 1;
-      counter.textContent = (i + 1) + '/' + n;
       var all = dots.children;
       for (var k = 0; k < all.length; k++) all[k].className = 'dot' + (k === i ? ' on' : '');
     }
